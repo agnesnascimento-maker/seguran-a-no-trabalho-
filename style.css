@@ -153,30 +153,6 @@ button, input {
   color: #6c7a74;
 }
 
-/* Aviso de controles no PC na tela inicial (escondido no celular) */
-.pc-intro-notice {
-  display: none;
-  margin-top: 14px;
-  padding: 10px 12px;
-  border-radius: 12px;
-  background: #e9f2ed;
-  border: 1px solid #c5d9ce;
-  font-size: 11.5px;
-  color: #2b3330;
-  text-align: left;
-  line-height: 1.4;
-}
-
-.pc-intro-notice strong {
-  display: block;
-  color: #365e4c;
-  margin-bottom: 3px;
-}
-
-.pc-intro-notice p {
-  margin: 0;
-}
-
 .music-toggle {
   margin-top: 14px;
   background: #faf7f4;
@@ -206,7 +182,7 @@ canvas:not(#minimap) {
   pointer-events: none;
 }
 
-.topbar, .mission-card, .minimap-box, .mobile-controls button, #joystick, #victory-modal .modal-box, .pc-controls {
+.topbar, .mission-card, .minimap-box, .mobile-controls button, #joystick, #victory-modal .modal-box {
   pointer-events: auto;
 }
 
@@ -426,55 +402,6 @@ canvas:not(#minimap) {
   font-size: 12px;
 }
 
-/* CONTROLES GRANDES NO COMPUTADOR (dentro do jogo) */
-.pc-controls {
-  display: none;
-  position: absolute;
-  bottom: 24px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: min(680px, calc(100% - 40px));
-  padding: 20px 26px;
-  border-radius: 22px;
-  background: rgba(255, 255, 255, 0.96);
-  border: 3px solid #365e4c;
-  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.22);
-  color: #26332e;
-  text-align: center;
-  z-index: 10;
-}
-
-.pc-controls strong {
-  display: block;
-  color: #365e4c;
-  font-size: 18px;
-  font-weight: 700;
-  margin-bottom: 6px;
-}
-
-.pc-desc {
-  margin: 0 0 12px;
-  font-size: 15px;
-  color: #46544e;
-}
-
-.pc-keys {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 10px;
-}
-
-.pc-keys span {
-  padding: 10px 16px;
-  border-radius: 12px;
-  background: #e9f2ed;
-  border: 2px solid #4b7f68;
-  color: #26332e;
-  font-weight: 700;
-  font-size: 15px;
-}
-
 #toast {
   position: absolute;
   top: 44%;
@@ -523,22 +450,9 @@ canvas:not(#minimap) {
   font-weight: 600;
 }
 
-/* No computador (>= 700px), esconde o joystick e mostra o aviso grande */
-@media (min-width: 700px) {
-  .pc-intro-notice {
-    display: block !important;
-  }
-  .pc-controls {
-    display: block !important;
-  }
-  .mobile-controls {
-    display: none !important;
-  }
-  #hint {
-    bottom: 165px;
-  }
-  #interaction-prompt {
-    bottom: 205px;
-  }
+@media (pointer: fine) and (min-width: 850px) {
+  #hint { bottom: 16px; }
+  #interaction-prompt { bottom: 68px; }
 }
+
 
