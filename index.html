@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <title>Safety Factory — Simulador de Segurança</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="login-screen">
+  <div class="login-card">
+    <div class="game-tag">✦ SIMULADOR DE SEGURANÇA</div>
+    <h1>Safety <span>Factory</span></h1>
+
+    <!-- ETAPA 1: Pergunta de concordância -->
+    <div id="intro-step">
+      <p class="welcome">
+        Esse jogo saiu para mostrar como devemos ficar na segurança do trabalho.
+      </p>
+      <p class="question-text">Você concorda com isso?</p>
+      <div class="agree-buttons">
+        <button id="agree-yes" type="button">Sim</button>
+        <button id="agree-no" type="button">Não</button>
+      </div>
+      <p id="agree-msg" class="hidden"></p>
+    </div>
+
+    <!-- ETAPA 2: Nome (só aparece depois de clicar em Sim) -->
+    <div id="name-step" class="hidden">
+      <p class="welcome">Ótimo! Agora digite seu nome para começar.</p>
+      <label for="username">SEU NOME DE JOGADORA(OR)</label>
+      <input id="username" maxlength="18" placeholder="Ex.: Agnes">
+      <button id="play-button" type="button">ENTRAR NA FÁBRICA ➜</button>
+    </div>
+
+    <div class="login-bottom">
+      <span>🦺 10 Fases</span>
+      <span>🗺️ Minimapa + Caminho</span>
+    </div>
+    <button id="music-toggle" class="music-toggle" type="button">♫ Música: Ligada</button>
+  </div>
+</div>
+
+<div id="game-ui" class="hidden">
+  <div class="topbar">
+    <strong>Safety Factory</strong>
+    <span id="player-name"></span>
+    <button id="game-music-toggle" type="button">♫</button>
+  </div>
+
+  <section class="mission-card">
+    <small id="mission-phase">FASE 1 DE 10</small>
+    <h2 id="mission-title">Fale com a Isabelle</h2>
+    <p id="mission-description">A Isabelle está logo na entrada.</p>
+    <div class="progress"><div id="progress-fill"></div></div>
+    <div class="mission-foot">
+      <span id="mission-status">Encontre Isabelle</span>
+      <span id="mission-count">1/10</span>
+      <span id="score">⭐ 0</span>
+    </div>
+  </section>
+
+  <div class="minimap-box">
+    <small>🗺️ MAPA</small>
+    <canvas id="minimap" width="122" height="122"></canvas>
+  </div>
+
+  <div id="hint">Siga os pontos brilhantes e a seta até o objetivo!</div>
+  <div id="interaction-prompt" class="hidden">Toque em INTERAGIR</div>
+
+  <div class="mobile-controls">
+    <div id="joystick"><div id="stick"></div></div>
+    <div class="right-controls">
+      <button id="jump-button" type="button">↑<small>PULAR</small></button>
+      <button id="interact-button" type="button">INTERAGIR</button>
+    </div>
+  </div>
+
+  <div id="toast" class="hidden"></div>
+</div>
+
+<div id="victory-modal" class="hidden">
+  <div class="modal-box">
+    <div class="victory-emoji">🏆🎉</div>
+    <h2>Parabéns!</h2>
+    <p>Você concluiu todas as 10 fases com Isabelle, Fabia, João e Pedro!</p>
+    <p id="final-score"></p>
+    <button id="restart-button" type="button">Jogar Novamente</button>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
+
+
