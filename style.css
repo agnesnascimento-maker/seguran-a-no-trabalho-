@@ -426,41 +426,53 @@ canvas:not(#minimap) {
   font-size: 12px;
 }
 
-/* CONTROLES NO COMPUTADOR (escondido no celular) */
+/* CONTROLES GRANDES NO COMPUTADOR (dentro do jogo) */
 .pc-controls {
   display: none;
   position: absolute;
-  bottom: 16px;
-  left: 16px;
-  padding: 10px 14px;
-  border-radius: 14px;
-  background: rgba(255, 255, 255, 0.92);
-  border: 1.5px solid rgba(75, 127, 104, 0.45);
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(680px, calc(100% - 40px));
+  padding: 20px 26px;
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.96);
+  border: 3px solid #365e4c;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.22);
   color: #26332e;
-  font-size: 11px;
+  text-align: center;
+  z-index: 10;
 }
 
 .pc-controls strong {
   display: block;
   color: #365e4c;
-  font-size: 10px;
+  font-size: 18px;
+  font-weight: 700;
   margin-bottom: 6px;
+}
+
+.pc-desc {
+  margin: 0 0 12px;
+  font-size: 15px;
+  color: #46544e;
 }
 
 .pc-keys {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
-  max-width: 220px;
+  justify-content: center;
+  gap: 10px;
 }
 
 .pc-keys span {
-  padding: 4px 8px;
-  border-radius: 7px;
+  padding: 10px 16px;
+  border-radius: 12px;
   background: #e9f2ed;
-  border: 1px solid #c5d9ce;
-  font-weight: 600;
-  font-size: 10.5px;
+  border: 2px solid #4b7f68;
+  color: #26332e;
+  font-weight: 700;
+  font-size: 15px;
 }
 
 #toast {
@@ -511,7 +523,7 @@ canvas:not(#minimap) {
   font-weight: 600;
 }
 
-/* Mostra os avisos de PC e esconde o joystick em telas de computador (>= 700px) */
+/* No computador (>= 700px), esconde o joystick e mostra o aviso grande */
 @media (min-width: 700px) {
   .pc-intro-notice {
     display: block !important;
@@ -523,10 +535,10 @@ canvas:not(#minimap) {
     display: none !important;
   }
   #hint {
-    bottom: 16px;
+    bottom: 165px;
   }
   #interaction-prompt {
-    bottom: 68px;
+    bottom: 205px;
   }
 }
 
