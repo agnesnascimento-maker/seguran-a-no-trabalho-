@@ -153,6 +153,30 @@ button, input {
   color: #6c7a74;
 }
 
+/* Aviso de controles no PC na tela inicial */
+.pc-intro-notice {
+  display: none;
+  margin-top: 14px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: #e9f2ed;
+  border: 1px solid #c5d9ce;
+  font-size: 11.5px;
+  color: #2b3330;
+  text-align: left;
+  line-height: 1.4;
+}
+
+.pc-intro-notice strong {
+  display: block;
+  color: #365e4c;
+  margin-bottom: 3px;
+}
+
+.pc-intro-notice p {
+  margin: 0;
+}
+
 .music-toggle {
   margin-top: 14px;
   background: #faf7f4;
@@ -489,6 +513,9 @@ canvas:not(#minimap) {
 
 /* Quando estiver no computador (tela grande + mouse) */
 @media (pointer: fine) and (min-width: 850px) {
+  .pc-intro-notice {
+    display: block;
+  }
   .mobile-controls {
     display: none;
   }
@@ -502,6 +529,3 @@ canvas:not(#minimap) {
     bottom: 68px;
   }
 }
-
-
-
