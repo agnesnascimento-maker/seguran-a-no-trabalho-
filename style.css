@@ -182,7 +182,7 @@ canvas:not(#minimap) {
   pointer-events: none;
 }
 
-.topbar, .mission-card, .minimap-box, .mobile-controls button, #joystick, #victory-modal .modal-box {
+.topbar, .mission-card, .minimap-box, .mobile-controls button, #joystick, #victory-modal .modal-box, .pc-controls {
   pointer-events: auto;
 }
 
@@ -402,6 +402,43 @@ canvas:not(#minimap) {
   font-size: 12px;
 }
 
+/* CONTROLES NO COMPUTADOR */
+.pc-controls {
+  display: none;
+  position: absolute;
+  bottom: 16px;
+  left: 16px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1.5px solid rgba(75, 127, 104, 0.45);
+  color: #26332e;
+  font-size: 11px;
+}
+
+.pc-controls strong {
+  display: block;
+  color: #365e4c;
+  font-size: 10px;
+  margin-bottom: 6px;
+}
+
+.pc-keys {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  max-width: 220px;
+}
+
+.pc-keys span {
+  padding: 4px 8px;
+  border-radius: 7px;
+  background: #e9f2ed;
+  border: 1px solid #c5d9ce;
+  font-weight: 600;
+  font-size: 10.5px;
+}
+
 #toast {
   position: absolute;
   top: 44%;
@@ -450,9 +487,21 @@ canvas:not(#minimap) {
   font-weight: 600;
 }
 
+/* Quando estiver no computador (tela grande + mouse) */
 @media (pointer: fine) and (min-width: 850px) {
-  #hint { bottom: 16px; }
-  #interaction-prompt { bottom: 68px; }
+  .mobile-controls {
+    display: none;
+  }
+  .pc-controls {
+    display: block;
+  }
+  #hint {
+    bottom: 16px;
+  }
+  #interaction-prompt {
+    bottom: 68px;
+  }
 }
+
 
 
