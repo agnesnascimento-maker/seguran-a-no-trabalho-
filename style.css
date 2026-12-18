@@ -153,7 +153,7 @@ button, input {
   color: #6c7a74;
 }
 
-/* Aviso de controles no PC na tela inicial */
+/* Aviso de controles no PC na tela inicial (escondido no celular) */
 .pc-intro-notice {
   display: none;
   margin-top: 14px;
@@ -426,7 +426,7 @@ canvas:not(#minimap) {
   font-size: 12px;
 }
 
-/* CONTROLES NO COMPUTADOR */
+/* CONTROLES NO COMPUTADOR (escondido no celular) */
 .pc-controls {
   display: none;
   position: absolute;
@@ -511,16 +511,16 @@ canvas:not(#minimap) {
   font-weight: 600;
 }
 
-/* Quando estiver no computador (tela grande + mouse) */
-@media (pointer: fine) and (min-width: 850px) {
+/* Mostra os avisos de PC e esconde o joystick em telas de computador (>= 700px) */
+@media (min-width: 700px) {
   .pc-intro-notice {
-    display: block;
-  }
-  .mobile-controls {
-    display: none;
+    display: block !important;
   }
   .pc-controls {
-    display: block;
+    display: block !important;
+  }
+  .mobile-controls {
+    display: none !important;
   }
   #hint {
     bottom: 16px;
@@ -529,3 +529,4 @@ canvas:not(#minimap) {
     bottom: 68px;
   }
 }
+
